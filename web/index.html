@@ -10,7 +10,18 @@
 <aside class="card summary"><div class="card-header"><h2>Memory forecast</h2><span class="badge">ESTIMATE</span></div><div class="card-body"><div class="small-muted">Estimated training footprint</div><div class="big-number"><span id="memory-total">0.00</span> <small>GB</small></div><div class="small-muted" id="capacity-label">of 16 GB target capacity</div><div class="memory-bar" aria-label="Estimated memory breakdown" id="memory-bar"></div><div class="memory-details"><div class="legend-row"><span><i class="swatch" style="background:#c4e49a"></i>Base weights</span><b id="weights">0.00 GB</b></div><div class="legend-row"><span><i class="swatch" style="background:#879b70"></i>Optimizer</span><b id="optimizer">0.00 GB</b></div><div class="legend-row"><span><i class="swatch" style="background:#657850"></i>Gradients</span><b id="gradients">0.00 GB</b></div><div class="legend-row"><span><i class="swatch" style="background:#454f39"></i>Activations</span><b id="activations">0.00 GB</b></div><div class="fit" id="fit-message">Calculating estimate</div><p class="note">A planning estimate, not a fit guarantee. Framework overhead, kernels and data can increase real peak memory.</p></div></div></aside></div>
 <div class="card reference"><div class="card-header"><h2>Reference experiment</h2><span class="badge green">RECORDED RUN · NOV 6</span></div><div class="table-wrap"><table><thead><tr><th>EXPERIMENT</th><th>BASE EXECUTION</th><th>TUNED EXECUTION</th><th>CHANGE</th><th>METHOD</th></tr></thead><tbody><tr><td class="run-name">Qwen3 / Text-to-SQL<small>100 held-out examples · free Colab T4</small></td><td class="metric" data-label="Base execution">30%</td><td class="metric positive" data-label="Tuned execution">53%</td><td class="positive" data-label="Change">+23 percentage points</td><td data-label="Method"><span class="badge">QLoRA</span></td></tr></tbody></table></div><div class="reference-footer"><span>Historical result, not a live run. Separate from the tiny CPU demo.</span><a href="https://github.com/Sivadheeraj5356/tuneforge" target="_blank" rel="noreferrer">Read validation details ↗</a></div></div></section>
 <section id="datasets" class="view" hidden><div class="eyebrow">Better data, better experiments</div><div class="page-heading"><div><h1>Data studio.</h1><p class="subtitle">Inspect a local dataset before it reaches the trainer. Nothing is uploaded.</p></div><button class="btn" id="sample-download">Download example data ↓</button></div><div class="card"><div class="card-header"><h2>Validate your dataset</h2><span class="badge">BROWSER ONLY</span></div><div class="card-body"><div class="dropzone"><h2>Bring your training examples.</h2><p>Choose a JSON array or JSONL file, up to 10 MB.<br>Each row needs a nonempty prompt and completion string.</p><input id="dataset-file" type="file" accept=".json,.jsonl,application/json" aria-label="Choose training dataset"></div><div class="message" id="dataset-message" role="status">No dataset loaded. The default config expects local:training.jsonl.</div><div class="stats"><div class="stat"><small>VALID ROWS</small><b id="data-rows">—</b></div><div class="stat"><small>EXACT DUPLICATES</small><b id="data-dupes">—</b></div><div class="stat"><small>MEAN CHARACTERS</small><b id="data-chars">—</b></div></div><p class="note">Duplicate checking is exact text matching, not semantic deduplication. Split by schema or another task-specific key before evaluating. Validation does not assess data quality or licensing.</p></div></div></section>
-<section id="evaluation" class="view" hidden><div class="eyebrow">Evidence over intuition</div><div class="page-heading"><div><h1>Did fine-tuning help?</h1><p class="subtitle">Compare score files from the same held-out evaluation set.</p></div></div><div class="info-grid"><div class="card"><div class="card-header"><h2>Base model scores</h2><span class="badge">JSON</span></div><div class="card-body"><label for="base-scores" class="small-muted">Paste base-model metrics</label><textarea id="base-scores" class="score-input" spellcheck="false">{"n": 100, "exact_match": 0.08, "execution_accuracy": 0.30}</textarea></div></div><div class="card"><div class="card-header"><h2>Tuned model scores</h2><span class="badge">JSON</span></div><div class="card-body"><label for="tuned-scores" class="small-muted">Paste fine-tuned model metrics</label><textarea id="tuned-scores" class="score-input" spellcheck="false">{"n": 100, "exact_match": 0.33, "execution_accuracy": 0.53}</textarea></div></div></div><div style="margin-top:20px"><button class="btn primary" id="compare">Compare scores <span aria-hidden="true">↗</span></button><span class="small-muted" style="margin-left:14px">Prefilled values are the recorded November 6 run.</span></div><div class="message" id="score-message" role="status">This compares supplied numbers. Model generation and evaluation run locally, not on this website.</div><div class="card score-result" id="score-result" hidden></div></section>
+<section id="evaluation" class="view" hidden><div class="eyebrow">Evidence over intuition</div><div class="page-heading"><div><h1>Did fine-tuning help?</h1><p class="subtitle">Compare score files from the same held-out evaluation set.</p></div></div><div class="info-grid"><div class="card"><div class="card-header"><h2>Base model scores</h2><span class="badge">JSON</span></div><div class="card-body"><label for="base-scores" class="small-muted">Paste base-model metrics</label><textarea id="base-scores" class="score-input" spellcheck="false">{"n": 100, "exact_match": 0.08, "execution_accuracy": 0.30}</textarea></div></div><div class="card"><div class="card-header"><h2>Tuned model scores</h2><span class="badge">JSON</span></div><div class="card-body"><label for="tuned-scores" class="small-muted">Paste fine-tuned model metrics</label><textarea id="tuned-scores" class="score-input" spellcheck="false">{"n": 100, "exact_match": 0.33, "execution_accuracy": 0.53}</textarea></div></div></div><div style="margin-top:20px"><button class="btn primary" id="compare">Compare scores <span aria-hidden="true">↗</span></button><span class="small-muted" style="margin-left:14px">Prefilled values are the recorded November 6 run.</span></div><div class="message" id="score-message" role="status">This compares supplied numbers. Model generation and evaluation run locally, not on this website.</div><div class="card score-result" id="score-result" hidden></div>
+<div class="card" style="margin-top:20px;padding:22px">
+  <div class="card-header"><h2>Experiment history</h2></div>
+  <p class="note">Save up to 20 comparisons in this browser. Each entry uses the current workbench settings and the numeric scores you supply. Dataset rows are never saved here.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0">
+    <input id="experiment-name" maxlength="72" aria-label="Experiment name" placeholder="Experiment name" style="flex:1;min-width:150px">
+    <button type="button" class="btn primary" id="save-experiment">Save comparison</button>
+    <button type="button" class="btn" id="export-experiments">Export JSON</button>
+  </div>
+  <p id="history-status" role="status" class="small-muted"></p>
+  <div id="experiment-list"></div>
+</div></section>
 <section id="export" class="view" hidden><div class="eyebrow">From experiment to artifact</div><div class="page-heading"><div><h1>Ready for the next step.</h1><p class="subtitle">Reproducible commands. Your compute, your artifacts.</p></div></div><div class="info-grid"><div class="card"><div class="card-header"><h2>Merge your adapter</h2><span class="badge">LOCAL COMMAND</span></div><div class="card-body"><p>Combine trained LoRA weights with the original base model. Run this after training finishes.</p><pre class="code" id="merge-code"></pre><button class="btn" data-copy="merge-code">Copy command</button></div></div><div class="card"><div class="card-header"><h2>Export to GGUF</h2><span class="badge">LLAMA.CPP</span></div><div class="card-body"><p>Convert and quantize for llama.cpp. Clone and build llama.cpp and install its converter requirements first.</p><pre class="code" id="gguf-code"></pre><button class="btn" data-copy="gguf-code">Copy command</button><p class="note">Requires convert_hf_to_gguf.py and build/bin/llama-quantize. Missing tools fail explicitly.</p></div></div></div><div class="message">This UI prepares commands and configuration. It does not run training, execute shell commands or download model weights on a server.</div></section>
 <footer class="footer"><span>TuneForge / Independent fine-tuning toolkit</span><span>Transformers · PEFT · TRL · bitsandbytes</span></footer></div></main></div>
 <dialog id="training-dialog"><div class="modal-header"><h2>Take this experiment to compute.</h2><button class="close" aria-label="Close training instructions" id="training-close">×</button></div><div class="modal-body"><span class="badge green">NO SERVER-SIDE TRAINING</span><p>The hosted workbench plans and validates. Actual training runs in your own Python environment or a free Colab GPU when available. This site does not provision compute or charge your account.</p><h3>1. Get the toolkit</h3><pre class="code" id="setup-code">git clone https://github.com/Sivadheeraj5356/tuneforge.git
@@ -35,5 +46,62 @@ const $=id=>document.getElementById(id);let datasetName='training.jsonl',toastTi
   ]};
 }
 $('colab-download').onclick=()=>download('tuneforge.ipynb',JSON.stringify(colabNotebook(),null,2),'application/x-ipynb+json');
+const experimentKey='tuneforge:comparisons:v1';
+function readHistory(){
+  const entries=JSON.parse(localStorage.getItem(experimentKey)||'[]');
+  if(!Array.isArray(entries)) throw Error('Cannot read saved comparisons.');
+  return entries.slice(0,20);
+}
+function historyAction(fn){
+  try{fn(readHistory());}
+  catch(err){$('history-status').textContent=err.message||'Storage unavailable.';}
+}
+function drawHistory(){
+  historyAction(entries=>{
+    const list=$('experiment-list');
+    list.replaceChildren();
+    $('export-experiments').disabled=!entries.length;
+    $('history-status').textContent=entries.length?entries.length+' saved on this device':'No comparisons saved yet.';
+    entries.forEach(entry=>{
+      const row=document.createElement('div');
+      row.className='row';
+      row.style.flexWrap='wrap';
+      const label=document.createElement('span');
+      label.textContent=entry.name+' · '+entry.config.model+' · '+entry.base.n+' samples · '+new Date(entry.at).toLocaleString();
+      const buttons=document.createElement('div');
+      const action=(title,fn)=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='btn';button.textContent=title;button.onclick=fn;
+        buttons.append(button);
+      };
+      action('View scores',()=>{
+        $('base-scores').value=JSON.stringify(entry.base);
+        $('tuned-scores').value=JSON.stringify(entry.tuned);
+        $('compare').click();
+        $('history-status').textContent='Viewing '+entry.name+'. Workbench settings unchanged.';
+      });
+      action('Remove',()=>historyAction(latest=>{
+        localStorage.setItem(experimentKey,JSON.stringify(latest.filter(x=>x.id!==entry.id)));
+        drawHistory();
+      }));
+      row.append(label,buttons);list.append(row);
+    });
+  });
+}
+$('save-experiment').onclick=()=>historyAction(entries=>{
+  const name=$('experiment-name').value.trim();
+  if(!name)throw Error('Name your experiment before saving.');
+  const base=JSON.parse($('base-scores').value),tuned=JSON.parse($('tuned-scores').value);
+  const values=compareScores(base,tuned);
+  const scores=side=>Object.fromEntries([['n',base.n],...values.map(v=>[v.key,v[side]])]);
+  const entry={id:crypto.randomUUID(),name,at:new Date().toISOString(),config:settings(),
+    base:scores('base'),tuned:scores('tuned'),source:'supplied scores'};
+  if(entries.length===20)throw Error('Export or remove an older comparison before saving another.');
+  localStorage.setItem(experimentKey,JSON.stringify([entry,...entries]));
+  $('experiment-name').value='';
+  drawHistory();
+});
+$('export-experiments').onclick=()=>historyAction(entries=>download('tuneforge-history.json',JSON.stringify(entries,null,2),'application/json'));
+drawHistory();
 function downloadConfig(){try{download('tuneforge.yaml',yaml());toast('Configuration downloaded. Run it in your Python environment.')}catch(e){toast(e.message)}}$('download-config').onclick=downloadConfig;$('modal-download').onclick=downloadConfig;$('training-open').onclick=()=>$('training-dialog').showModal();$('training-close').onclick=()=>$('training-dialog').close();$('training-dialog').addEventListener('click',e=>{if(e.target===$('training-dialog'))$('training-dialog').close()});$('sample-download').onclick=()=>download('training.jsonl',[{prompt:'Write SQL to select all users.\n',completion:'SELECT * FROM users;'},{prompt:'Write SQL to count orders.\n',completion:'SELECT COUNT(*) FROM orders;'}].map(x=>JSON.stringify(x)).join('\n')+'\n');$('dataset-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('dataset-message');try{if(f.size>10*1024*1024)throw Error('File exceeds 10 MB. Use a smaller sample for browser inspection.');const stats=validateRows(await f.text(),f.name);datasetName=f.name;m.textContent='Validated '+f.name+'. Downloaded configs will reference this local filename. Keep the file beside your config.';m.classList.remove('error');$('data-rows').textContent=stats.rows.toLocaleString();$('data-dupes').textContent=stats.duplicates.toLocaleString();$('data-chars').textContent=stats.mean.toLocaleString()}catch(error){m.textContent=error.message;m.classList.add('error');['data-rows','data-dupes','data-chars'].forEach(id=>$(id).textContent='—');datasetName='training.jsonl'}};$('compare').onclick=()=>{const m=$('score-message'),out=$('score-result');out.replaceChildren();try{const values=compareScores(JSON.parse($('base-scores').value),JSON.parse($('tuned-scores').value));values.forEach(v=>{const row=document.createElement('div');row.className='row';const label=document.createElement('span');label.textContent=v.key;const result=document.createElement('span');result.textContent=v.base.toFixed(3)+' → '+v.tuned.toFixed(3)+'  ('+(v.delta>=0?'+':'')+v.delta.toFixed(3)+')';row.append(label,result);out.append(row)});out.hidden=false;m.textContent='Comparison complete. Positive deltas mean higher values, not necessarily better performance for every metric.';m.classList.remove('error')}catch(e){out.hidden=true;m.textContent=e.message;m.classList.add('error')}};document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);toast('Command copied.')}catch(e){toast('Clipboard unavailable. Select and copy the command above.')}});
 </script></body></html>
