@@ -120,3 +120,23 @@ Not implemented: custom CUDA kernels, Unsloth-equivalent acceleration, distribut
 ## License
 
 Apache-2.0. Model weights, datasets and dependencies have their own licenses. Check their terms before redistributing trained artifacts.
+
+### Fireworks training experiment
+
+From the repository root, run the following in an isolated Python 3.13 environment.
+
+```sh
+python -m pip install psutil fireworks-ai==1.2.49 "fireworks-training-cookbook @ git+https://github.com/fw-ai-external/cookbook.git@31ac78c5da08eeeff5c67f6911cc799b8845b539#subdirectory=training"
+python examples/fireworks_sft.py ../offline-run --check
+```
+
+Use a fresh directory per run. The default command without flags generates synthetic data only.
+The offline check builds a 16-step GLM-5.3-Flash LoRA configuration using 64 examples.
+The 16 held-out examples stay local. They test generalization across names within the same templates.
+No private benchmark files are read.
+
+For a live experiment verify the account qualifies under the
+[Fireworks training offer](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free)
+and the training price is zero first. The client cannot verify billing.
+Supply FIREWORKS_API_KEY through the environment and replace --check with --train-free.
+The script refuses launches from January 7, 2027 UTC. It saves a model without deploying or sampling it.
