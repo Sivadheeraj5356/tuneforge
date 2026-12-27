@@ -43,7 +43,26 @@ def examples(heldout):
     return rows
 
 
+def windows_compat():
+    if os.name == "nt":
+        # The pinned cookbook uses Unix getrusage for peak memory telemetry.
+        import sys
+        import psutil
+
+        def usage(_who):
+            return SimpleNamespace(ru_maxrss=psutil.Process().memory_info().peak_wset // 1024)
+
+        temporary = "resource" not in sys.modules
+        try:
+            sys.modules.setdefault("resource", SimpleNamespace(RUSAGE_SELF=0, getrusage=usage))
+            import training.utils.memlog  # noqa: F401
+        finally:
+            if temporary:
+                sys.modules.pop("resource", None)
+
+
 def main():
+    os.environ["FIREWORKS_TRAINING_TIER"] = "free"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for this experiment")
     mode = parser.add_mutually_exclusive_group()
@@ -70,21 +89,7 @@ def main():
     os.environ["WANDB_MODE"] = "disabled"
     if version("fireworks-ai") != "1.2.49":
         parser.error("Install the pinned SDK")
-    if os.name == "nt":
-        # The pinned cookbook uses Unix getrusage for peak memory telemetry.
-        import sys
-        import psutil
-
-        def usage(_who):
-            return SimpleNamespace(ru_maxrss=psutil.Process().memory_info().peak_wset // 1024)
-
-        temporary = "resource" not in sys.modules
-        try:
-            sys.modules.setdefault("resource", SimpleNamespace(RUSAGE_SELF=0, getrusage=usage))
-            import training.utils.memlog  # noqa: F401
-        finally:
-            if temporary:
-                sys.modules.pop("resource", None)
+    windows_compat()
     from training.examples.skill_to_weights import common, train as recipe
 
     if common.BASE_MODEL != "accounts/fireworks/models/glm-5p3-flash" or common.BATCH_SIZE != 4:

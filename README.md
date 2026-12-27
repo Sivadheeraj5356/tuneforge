@@ -132,7 +132,7 @@ python examples/fireworks_sft.py ../offline-run --check
 
 Use a fresh directory per run. The default command without flags generates synthetic data only.
 The offline check builds a 16-step GLM-5.3-Flash LoRA configuration using 64 examples.
-The 16 held-out examples stay local. They test generalization across names within the same templates.
+In this data-only split the 16 held-out examples stay local. They test generalization across names within the same templates.
 No private benchmark files are read.
 
 For a live experiment verify the account qualifies under the
@@ -140,3 +140,23 @@ For a live experiment verify the account qualifies under the
 and the training price is zero first. The client cannot verify billing.
 Supply FIREWORKS_API_KEY through the environment and replace --check with --train-free.
 The script refuses launches from January 7, 2027 UTC. It saves a model without deploying or sampling it.
+
+### Paired GLM benchmark
+
+Use the pinned environment above. Run from the repository root with a fresh directory each time.
+
+```sh
+python examples/test_fireworks_pair.py
+python examples/fireworks_pair.py ../prepare
+```
+
+The second command downloads the public tokenizer and checks the split without training.
+Add --launch to evaluate the unmodified model and a LoRA adapter on the same 32 development
+prompts using the free training session. Repeat with --augmented to add 32 training cases.
+Choose the better development configuration before running --final once on 32 separate prompts.
+All runs request the free tier explicitly. Run one at a time. Only the final run promotes
+a model. There is no deployment. Only synthetic prompts are sampled.
+
+Read paired.json for paired wins, losses and accuracy change in percentage points.
+Truncated answers count as misses. The unit tests use simulated predictions.
+SQL scoring compares query results on six in-memory databases, including empty and null cases. The final prompts change tables and wording.
