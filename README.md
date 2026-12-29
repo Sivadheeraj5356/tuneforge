@@ -1,10 +1,20 @@
 # TuneForge
 
-A fine-tuning toolkit for open-weight language models: estimate memory, prepare data, train a LoRA/QLoRA adapter, compare evaluation scores, generate text and export a merged model or GGUF.
+Plan a fine-tuning run, inspect training records and compare a candidate model with its base model on the same held-out examples.
 
-TuneForge is an independent project in the same problem space as [Unsloth](https://github.com/unslothai/unsloth). It uses Transformers, PEFT, TRL and bitsandbytes. It does not copy Unsloth's code or implement its custom GPU kernels. It makes no speedup or feature-parity claim.
+[Open TuneForge](https://tuneforge-web.vercel.app/) · [First steps](#first-steps) · [Contributing](#contributing)
 
-## Semester evaluation: start here
+## First steps
+
+### Try the workbench
+
+Run `python -m http.server 8080 --directory web`. Check a dataset, estimate VRAM and export the configuration before allocating compute.
+
+### Compare experiments
+
+Pair scores by task ID. Review regressions before trusting the aggregate. Duplicate and mismatched IDs are rejected. Export named comparisons to JSON for later review.
+
+## Local setup
 
 The Python toolkit has a hosted browser workbench at https://tuneforge-web.vercel.app/. No API key or paid service is needed for the CPU demonstration.
 
@@ -160,3 +170,7 @@ a model. There is no deployment. Only synthetic prompts are sampled.
 Read paired.json for paired wins, losses and accuracy change in percentage points.
 Truncated answers count as misses. The unit tests use simulated predictions.
 SQL scoring compares query results on six in-memory databases, including empty and null cases. The final prompts change tables and wording.
+
+## Contributing
+
+Include a minimal reproduction, expected behavior and the checks you ran. Use synthetic inputs and remove credentials from examples. For changes to the workflow above, show the result before and after the change.
